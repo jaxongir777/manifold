@@ -1,0 +1,124 @@
+.marquee-section {
+    position: relative;
+    background-color: #070707;
+    padding: 28px 0;
+    border-top: 1px solid rgba(255, 23, 68, 0.25);
+    border-bottom: 1px solid rgba(255, 23, 68, 0.25);
+    overflow: hidden;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    box-shadow: inset 0 0 30px rgba(255, 23, 68, 0.08);
+}
+
+/* Chap va o'ng chetlarda yozuvlar silliq yo'qolib ketishi uchun soya (Psevdo-elementlar) */
+.marquee-section::before,
+.marquee-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 140px;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.marquee-section::before {
+    left: 0;
+    background: linear-gradient(90deg, #070707 0%, transparent 100%);
+}
+
+.marquee-section::after {
+    right: 0;
+    background: linear-gradient(-90deg, #070707 0%, transparent 100%);
+}
+
+.marquee-wrapper {
+    display: flex;
+    width: max-content;
+}
+
+/* Sichqoncha ustiga borganda aylanish to'xtaydi (:hover) */
+.marquee-wrapper:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.marquee-track {
+    display: flex;
+    align-items: center;
+    animation: scrollMarquee 22s linear infinite;
+}
+
+@keyframes scrollMarquee {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+.marquee-item {
+    display: flex;
+    align-items: center;
+    padding: 0 28px;
+    cursor: pointer;
+}
+
+/* Yozuvlar (har ikkinchisi qizil konturli / stroke ko'rinishida) */
+.marquee-text {
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #ffffff;
+    transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.marquee-item:nth-child(even) .marquee-text {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #ff1744;
+}
+
+.marquee-item:hover .marquee-text {
+    color: #ff1744;
+    -webkit-text-stroke: 0px;
+    text-shadow: 0 0 18px rgba(255, 23, 68, 0.8);
+    transform: scale(1.06);
+}
+
+/* Yozuvlar orasidagi yonib turuvchi qizil romb shakli */
+.marquee-dot {
+    position: relative;
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-left: 56px;
+    background-color: #ff1744;
+    transform: rotate(45deg);
+    box-shadow: 0 0 12px #ff1744;
+    transition: transform 0.4s ease;
+}
+
+/* Romb atrofidagi pulsatsiya qiluvchi halqa (::after) */
+.marquee-dot::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border: 1px solid #ff1744;
+    animation: pulseRing 2s infinite;
+}
+
+.marquee-item:hover .marquee-dot {
+    transform: rotate(225deg) scale(1.2);
+}
+
+@keyframes pulseRing {
+    0% {
+        transform: scale(0.8);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1.8);
+        opacity: 0;
+    }
+}   

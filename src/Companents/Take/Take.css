@@ -1,0 +1,211 @@
+.take-section {
+    position: relative;
+    background-color: #070707;
+    padding: 100px 0;
+    overflow: hidden;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    border-top: 1px solid rgba(255, 23, 68, 0.15);
+}
+
+/* Chap tarafdagi to'lqinli qizil chiziqlar (::before) */
+.take-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 48%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800' fill='none'%3E%3Cg stroke='%23ff1744' stroke-width='5'%3E%3Cpath d='M40 -50 C 180 150, -60 350, 80 550 C 200 720, 20 820, 100 900' stroke-opacity='0.35'/%3E%3Cpath d='M75 -50 C 215 150, -25 350, 115 550 C 235 720, 55 820, 135 900' stroke-opacity='0.32'/%3E%3Cpath d='M110 -50 C 250 150, 10 350, 150 550 C 270 720, 90 820, 170 900' stroke-opacity='0.28'/%3E%3Cpath d='M145 -50 C 285 150, 45 350, 185 550 C 305 720, 125 820, 205 900' stroke-opacity='0.24'/%3E%3Cpath d='M180 -50 C 320 150, 80 350, 220 550 C 340 720, 160 820, 240 900' stroke-opacity='0.20'/%3E%3Cpath d='M215 -50 C 355 150, 115 350, 255 550 C 375 720, 195 820, 275 900' stroke-opacity='0.16'/%3E%3Cpath d='M250 -50 C 390 150, 150 350, 290 550 C 410 720, 230 820, 310 900' stroke-opacity='0.12'/%3E%3Cpath d='M285 -50 C 425 150, 185 350, 325 550 C 445 720, 265 820, 345 900' stroke-opacity='0.08'/%3E%3Cpath d='M320 -50 C 460 150, 220 350, 360 550 C 480 720, 300 820, 380 900' stroke-opacity='0.05'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: left center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.take-section .container {
+    position: relative;
+    z-index: 2;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Markaziy qora karta */
+.take-card {
+    position: relative;
+    background: linear-gradient(145deg, #111111 0%, #190609 100%);
+    border: 1px solid rgba(255, 23, 68, 0.3);
+    border-radius: 16px;
+    padding: 75px 85px 65px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 35px rgba(255, 23, 68, 0.12);
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.take-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 23, 68, 0.65);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.95), 0 0 45px rgba(255, 23, 68, 0.22);
+}
+
+/* Karta yuqorisidagi qizil neon chiziq (::before) */
+.take-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ff1744, transparent);
+}
+
+/* Karta pastki o'ng burchagidagi qizil nur (::after) */
+.take-card::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    right: -60px;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(255, 23, 68, 0.18) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Yuqori qism: Sarlavha va ro'yxat */
+.take-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 50px;
+    padding-bottom: 50px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.take-left {
+    flex: 1.4;
+}
+
+.take-title {
+    font-size: clamp(32px, 4.2vw, 54px);
+    font-weight: 800;
+    line-height: 1.12;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.take-title span {
+    color: #ff1744;
+    text-shadow: 0 0 22px rgba(255, 23, 68, 0.55);
+}
+
+.take-right {
+    flex: 0.7;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.take-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.take-item {
+    position: relative;
+    padding-left: 22px;
+    font-size: clamp(15px, 1.4vw, 18px);
+    color: #e4e4e4;
+    line-height: 1.45;
+    cursor: default;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.take-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 7px;
+    height: 7px;
+    background-color: #ff1744;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ff1744;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.take-item:hover {
+    color: #ffffff;
+    transform: translateX(7px);
+}
+
+.take-item:hover::before {
+    transform: scale(1.45);
+    box-shadow: 0 0 15px #ff1744, 0 0 24px #ff5252;
+}
+
+/* Pastki qism: Ikki ustunli tavsif */
+.take-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding-top: 40px;
+}
+
+.take-desc {
+    flex: 1;
+    font-size: clamp(14px, 1.25vw, 16px);
+    color: #cfcfcf;
+    line-height: 1.65;
+}
+
+.take-accent {
+    color: #ff1744;
+    font-weight: 600;
+}
+
+.take-divider {
+    width: 1px;
+    height: 75px;
+    background: linear-gradient(180deg, transparent, rgba(255, 23, 68, 0.55), transparent);
+    flex-shrink: 0;
+}
+
+/* Planshet va mobil moslashuv */
+@media (max-width: 968px) {
+    .take-card {
+        padding: 50px 36px;
+    }
+
+    .take-top {
+        flex-direction: column;
+        gap: 32px;
+        padding-bottom: 36px;
+    }
+
+    .take-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        padding-top: 32px;
+    }
+
+    .take-divider {
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 23, 68, 0.45), transparent);
+    }
+}
+
+@media (max-width: 576px) {
+    .take-section {
+        padding: 60px 0;
+    }
+
+    .take-card {
+        padding: 36px 22px;
+    }
+}

@@ -1,0 +1,285 @@
+.footer-section {
+  position: relative;
+  background: linear-gradient(180deg, #0b0b0b 0%, #060606 100%);
+  padding-top: 64px;
+  padding-bottom: 32px;
+  overflow: hidden;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  border-top: 1px solid rgba(255, 23, 68, 0.25);
+}
+
+/* Footer yuqorisida yaltirab turuvchi qizil chiziq (::before) */
+.footer-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 76%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff1744, transparent);
+  box-shadow: 0 0 12px rgba(255, 23, 68, 0.55);
+  pointer-events: none;
+}
+
+/* Pastki o'ng burchakda yengil qizil nur (::after) */
+.footer-section::after {
+  content: '';
+  position: absolute;
+  bottom: -90px;
+  right: 5%;
+  width: 340px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(255, 23, 68, 0.16) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.footer-section .container {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.footer-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+  padding-bottom: 52px;
+}
+
+/* MANIFOLD logotipi */
+.footer-logo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  padding-top: 4px;
+}
+
+.footer-logo-text {
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #e6e6e6;
+  transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
+}
+
+/* Logo ostida hover bo'lganda ochiladigan qizil chiziq (::after) */
+.footer-logo::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, #ff1744, #ff5252);
+  box-shadow: 0 0 10px #ff1744;
+  transition: width 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.footer-logo:hover .footer-logo-text {
+  color: #ffffff;
+  text-shadow: 0 0 16px rgba(255, 23, 68, 0.55);
+  transform: translateY(-2px);
+}
+
+.footer-logo:hover::after {
+  width: 100%;
+}
+
+/* 3 ta ustunli navigatsiya */
+.footer-nav {
+  display: flex;
+  align-items: flex-start;
+  gap: 88px;
+}
+
+.footer-col {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-item {
+  position: relative;
+}
+
+.footer-link {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  color: #b8b8b8;
+  font-size: 14px;
+  font-weight: 400;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+/* Havola oldida hover paytida chiqadigan qizil nuqta (::before) */
+.footer-link::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #ff1744;
+  box-shadow: 0 0 8px #ff1744;
+  transform: translateY(-50%) scale(0);
+  transition: transform 0.25s ease;
+}
+
+/* Havola ostida ochiladigan qizil chiziq (::after) */
+.footer-link::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0%;
+  height: 1.5px;
+  background: #ff1744;
+  box-shadow: 0 0 8px rgba(255, 23, 68, 0.7);
+  transition: width 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #ffffff;
+  transform: translateX(6px);
+}
+
+.footer-link:hover::before {
+  transform: translateY(-50%) scale(1);
+}
+
+.footer-link:hover::after {
+  width: 100%;
+}
+
+/* Ijtimoiy tarmoq tugmalari */
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.social-btn {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid #ff1744;
+  color: #ff1744;
+  background: #0d0d0d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  overflow: hidden;
+  z-index: 1;
+  box-shadow: 0 0 10px rgba(255, 23, 68, 0.25);
+  transition: transform 0.25s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Tugma ichidan ko'tariluvchi qizil qatlam (::before) */
+.social-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #b71c1c, #ff1744);
+  transform: scale(0);
+  border-radius: 50%;
+  z-index: -1;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.social-btn:hover {
+  color: #ffffff;
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 6px 18px rgba(255, 23, 68, 0.65);
+}
+
+.social-btn:hover::before {
+  transform: scale(1);
+}
+
+.social-btn:active {
+  transform: scale(0.95);
+}
+
+/* Pastki chiziq va copyright */
+.footer-bottom {
+  position: relative;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Pastki chiziq ustidan yugurib o'tuvchi qizil nur (::before) */
+.footer-bottom::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -30%;
+  width: 30%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #ff1744, transparent);
+  animation: footerSweep 5s linear infinite;
+}
+
+@keyframes footerSweep {
+  0% {
+    left: -30%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.footer-copy {
+  font-size: 12px;
+  color: #7c7c7c;
+  letter-spacing: 0.4px;
+}
+
+/* Planshet va mobil moslashuv */
+@media (max-width: 968px) {
+  .footer-top {
+    flex-direction: column;
+    gap: 36px;
+    padding-bottom: 40px;
+  }
+
+  .footer-nav {
+    gap: 44px;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 576px) {
+  .footer-section {
+    padding-top: 48px;
+    padding-bottom: 24px;
+  }
+
+  .footer-nav {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .footer-col {
+    gap: 14px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

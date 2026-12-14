@@ -1,0 +1,185 @@
+.hero {
+    position: relative;
+    min-height: calc(100vh - 85px);
+    /* Header balandligini hisobga olgan holda */
+    background: radial-gradient(circle at 15% 50%, #1a0408 0%, #070707 65%);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+/* Chap tomonda yengil qizil nur taratuvchi fon effekti (::before) */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: -10%;
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, rgba(255, 23, 68, 0.16) 0%, transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* O'ng tomondagi rasmdagidek to'lqinli qizil chiziqlar (::after) */
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 58%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800' fill='none'%3E%3Cg stroke='%23ff1744' stroke-width='5.5'%3E%3Cpath d='M120 -50 C 260 150, 20 350, 160 550 C 280 720, 100 820, 180 900' stroke-opacity='0.06'/%3E%3Cpath d='M155 -50 C 295 150, 55 350, 195 550 C 315 720, 135 820, 215 900' stroke-opacity='0.10'/%3E%3Cpath d='M190 -50 C 330 150, 90 350, 230 550 C 350 720, 170 820, 250 900' stroke-opacity='0.14'/%3E%3Cpath d='M225 -50 C 365 150, 125 350, 265 550 C 385 720, 205 820, 285 900' stroke-opacity='0.18'/%3E%3Cpath d='M260 -50 C 400 150, 160 350, 300 550 C 420 720, 240 820, 320 900' stroke-opacity='0.22'/%3E%3Cpath d='M295 -50 C 435 150, 195 350, 335 550 C 455 720, 275 820, 355 900' stroke-opacity='0.26'/%3E%3Cpath d='M330 -50 C 470 150, 230 350, 370 550 C 490 720, 310 820, 390 900' stroke-opacity='0.30'/%3E%3Cpath d='M365 -50 C 505 150, 265 350, 405 550 C 525 720, 345 820, 425 900' stroke-opacity='0.34'/%3E%3Cpath d='M400 -50 C 540 150, 300 350, 440 550 C 560 720, 380 820, 460 900' stroke-opacity='0.38'/%3E%3Cpath d='M435 -50 C 575 150, 335 350, 475 550 C 595 720, 415 820, 495 900' stroke-opacity='0.42'/%3E%3Cpath d='M470 -50 C 610 150, 370 350, 510 550 C 630 720, 450 820, 530 900' stroke-opacity='0.46'/%3E%3Cpath d='M505 -50 C 645 150, 405 350, 545 550 C 665 720, 485 820, 565 900' stroke-opacity='0.50'/%3E%3Cpath d='M540 -50 C 680 150, 440 350, 580 550 C 700 720, 520 820, 600 900' stroke-opacity='0.55'/%3E%3Cpath d='M575 -50 C 715 150, 475 350, 615 550 C 735 720, 555 820, 635 900' stroke-opacity='0.60'/%3E%3Cpath d='M610 -50 C 750 150, 510 350, 650 550 C 770 720, 590 820, 670 900' stroke-opacity='0.65'/%3E%3Cpath d='M645 -50 C 785 150, 545 350, 685 550 C 805 720, 625 820, 705 900' stroke-opacity='0.70'/%3E%3Cpath d='M680 -50 C 820 150, 580 350, 720 550 C 840 720, 660 820, 740 900' stroke-opacity='0.75'/%3E%3Cpath d='M715 -50 C 855 150, 615 350, 755 550 C 875 720, 695 820, 775 900' stroke-opacity='0.80'/%3E%3Cpath d='M750 -50 C 890 150, 650 350, 790 550 C 910 720, 730 820, 810 900' stroke-opacity='0.85'/%3E%3Cpath d='M785 -50 C 925 150, 685 350, 825 550 C 945 720, 765 820, 845 900' stroke-opacity='0.90'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 1;
+    animation: waveFloat 8s ease-in-out infinite alternate;
+}
+
+@keyframes waveFloat {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+
+    100% {
+        transform: translateY(-15px) scale(1.03);
+    }
+}
+
+.hero .container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 60px 24px;
+}
+
+.hero-list {
+    list-style: none;
+    max-width: 720px;
+}
+
+/* Katta sarlavha */
+.hero-title {
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 800;
+    line-height: 1.08;
+    text-transform: uppercase;
+    color: #ffffff;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+}
+
+/* BOOST so'zi uchun qizil neon stil */
+.hero-title span {
+    color: #ff1744;
+    text-shadow: 0 0 25px rgba(255, 23, 68, 0.45);
+    position: relative;
+    display: inline-block;
+}
+
+/* Kichik tavsif matni */
+.hero-text {
+    font-size: clamp(16px, 2vw, 20px);
+    color: #b8b8b8;
+    font-weight: 400;
+    line-height: 1.6;
+    margin-bottom: 38px;
+    max-width: 540px;
+}
+
+/* BOOST YOUR RESULTS Tugmasi */
+.hero-btn {
+    position: relative;
+    background: linear-gradient(135deg, #d50000 0%, #ff1744 100%);
+    border: none;
+    border-radius: 6px;
+    padding: 0;
+    cursor: pointer;
+    overflow: hidden;
+    z-index: 1;
+    box-shadow: 0 8px 25px rgba(255, 23, 68, 0.4);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+}
+
+.hero-btn .hero-link {
+    display: inline-block;
+    padding: 18px 36px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* Tugma ichidagi qora qiya qatlam (::before) */
+.hero-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 140%;
+    height: 100%;
+    background: #0d0d0d;
+    border: 1.5px solid #ff1744;
+    transform: skewX(-25deg);
+    z-index: -1;
+    transition: left 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Tugma ustidan o'tuvchi yaltiroq nur (::after) */
+.hero-btn::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 25%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: rotate(30deg);
+    transition: left 0.6s ease;
+    pointer-events: none;
+}
+
+/* Hover effektlari */
+.hero-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(255, 23, 68, 0.7);
+}
+
+.hero-btn:hover::before {
+    left: -15%;
+}
+
+.hero-btn:hover::after {
+    left: 130%;
+}
+
+.hero-btn:active {
+    transform: translateY(0) scale(0.96);
+}
+
+/* Mobil moslashuv */
+@media (max-width: 768px) {
+    .hero {
+        min-height: auto;
+        padding: 40px 0;
+    }
+
+    .hero::after {
+        width: 100%;
+        opacity: 0.35;
+        /* Mobil ekranda matn o'qilishiga xalaqit bermasligi uchun */
+    }
+
+    .hero-btn .hero-link {
+        padding: 15px 28px;
+        font-size: 13px;
+    }
+}

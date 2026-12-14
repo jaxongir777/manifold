@@ -1,0 +1,234 @@
+/* Asosiy sozlamalar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: linear-gradient(135deg, #070707 0%, #140507 100%);
+  border-bottom: 1px solid rgba(255, 23, 68, 0.25);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 2px 15px rgba(255, 23, 68, 0.12);
+  backdrop-filter: blur(12px);
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+/* Header pastki qismida harakatlanuvchi neon qizil chiziq (Psevdo-element) */
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff1744, #ff5252, transparent);
+  animation: neonLine 4s linear infinite;
+}
+
+@keyframes neonLine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 85px;
+}
+
+/* Logo stili */
+.header-container img {
+  height: 42px;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
+  filter: drop-shadow(0 0 6px rgba(255, 23, 68, 0.3));
+}
+
+.header-container img:hover {
+  transform: scale(1.08) rotate(-2deg);
+  filter: drop-shadow(0 0 14px rgba(255, 23, 68, 0.85));
+}
+
+/* Navigatsiya ro'yxati */
+.header-list {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  list-style: none;
+}
+
+.header-list li {
+  position: relative;
+}
+
+/* Havolalar (Links) */
+.header-list .header-link {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  color: #e0e0e0;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  padding: 8px 4px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Havola ostidan chiqadigan qizil chiziq (::after) */
+.header-list .header-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0%;
+  height: 2.5px;
+  background: linear-gradient(90deg, #b71c1c, #ff1744);
+  box-shadow: 0 0 10px #ff1744;
+  border-radius: 2px;
+  transform: translateX(-50%);
+  transition: width 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Havola tepasida paydo bo'ladigan kichik qizil nuqta (::before) */
+.header-list .header-link::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background-color: #ff1744;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #ff1744;
+  transform: translateX(-50%) scale(0);
+  transition: transform 0.3s ease;
+}
+
+/* Hover va Focus holatlari */
+.header-list .header-link:hover {
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(255, 23, 68, 0.6);
+  transform: translateY(-2px);
+}
+
+.header-list .header-link:hover::after {
+  width: 100%;
+}
+
+.header-list .header-link:hover::before {
+  transform: translateX(-50%) scale(1);
+}
+
+.header-list .header-link:active {
+  transform: scale(0.95);
+}
+
+/* CONTACT US Tugmasi */
+.header-btn {
+  position: relative;
+  background: #0d0d0d;
+  border: 1.5px solid #ff1744;
+  border-radius: 6px;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 1;
+  box-shadow: 0 0 15px rgba(255, 23, 68, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+/* Tugma ichidagi link */
+.header-btn .header-link {
+  display: block;
+  padding: 12px 28px;
+  color: #ff1744;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  transition: color 0.35s ease;
+}
+
+/* Tugma ichidan qiya bo'lib o'tadigan qizil fon (::before) */
+.header-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 140%;
+  height: 100%;
+  background: linear-gradient(120deg, #b71c1c, #ff1744);
+  transform: skewX(-25deg);
+  z-index: -1;
+  transition: left 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Tugma ustidan yaltirab o'tadigan nur (::after) */
+.header-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 25%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.35);
+  transform: rotate(30deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+/* Tugma hover effektlari */
+.header-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(255, 23, 68, 0.65);
+  border-color: #ff5252;
+}
+
+.header-btn:hover::before {
+  left: -15%;
+}
+
+.header-btn:hover::after {
+  left: 130%;
+}
+
+.header-btn:hover .header-link {
+  color: #ffffff;
+}
+
+/* Tugma bosilgandagi effekt (:active) */
+.header-btn:active {
+  transform: translateY(0) scale(0.96);
+  box-shadow: 0 3px 10px rgba(255, 23, 68, 0.4);
+}
+
+/* Mobil qurilmalar uchun moslashuv (Responsive) */
+@media (max-width: 768px) {
+  .header-container {
+    height: 70px;
+  }
+
+  .header-list {
+    display: none; /* Mobil menyu uchun keyinchalik burger qo'shish mumkin */
+  }
+
+  .header-btn .header-link {
+    padding: 10px 18px;
+    font-size: 12px;
+  }
+}

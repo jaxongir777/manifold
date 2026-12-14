@@ -1,0 +1,357 @@
+.subscribe-section {
+    position: relative;
+    background-color: #070707;
+    padding: 100px 0;
+    overflow: hidden;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    border-top: 1px solid rgba(255, 23, 68, 0.15);
+}
+
+/* Orqa fonda chap pastki qizil nur (::before) */
+.subscribe-section::before {
+    content: '';
+    position: absolute;
+    bottom: -90px;
+    left: 8%;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(255, 23, 68, 0.16) 0%, transparent 70%);
+    filter: blur(45px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Orqa fonda o'ng yuqori qizil nur (::after) */
+.subscribe-section::after {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: 6%;
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, rgba(255, 23, 68, 0.14) 0%, transparent 70%);
+    filter: blur(50px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.subscribe-section .container {
+    position: relative;
+    z-index: 2;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Asosiy qora karta */
+.subscribe-card {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 60px;
+    background: linear-gradient(145deg, #111111 0%, #190609 100%);
+    border: 1px solid rgba(255, 23, 68, 0.32);
+    border-radius: 16px;
+    padding: 75px 80px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 35px rgba(255, 23, 68, 0.12);
+    overflow: hidden;
+    transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.subscribe-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 23, 68, 0.65);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.95), 0 0 45px rgba(255, 23, 68, 0.22);
+}
+
+/* Karta tepasidagi qizil neon chiziq (::before) */
+.subscribe-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ff1744, transparent);
+}
+
+/* Karta pastki o'ng burchagidagi qizil nur (::after) */
+.subscribe-card::after {
+    content: '';
+    position: absolute;
+    bottom: -65px;
+    right: -65px;
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle, rgba(255, 23, 68, 0.2) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Chap taraf */
+.subscribe-left {
+    flex: 0.9;
+    position: relative;
+}
+
+.subscribe-title {
+    font-size: clamp(38px, 4.8vw, 62px);
+    font-weight: 800;
+    line-height: 1.06;
+    text-transform: uppercase;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    margin-bottom: 18px;
+}
+
+.subscribe-title span {
+    color: #ff1744;
+    text-shadow: 0 0 22px rgba(255, 23, 68, 0.55);
+}
+
+/* Kichik sarlavha ostidagi dekorativ qizil chiziq (::before) */
+.subscribe-subtitle {
+    position: relative;
+    display: inline-block;
+    padding-left: 28px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ff1744;
+    letter-spacing: 0.2px;
+}
+
+.subscribe-subtitle::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 18px;
+    height: 2px;
+    background: #ff1744;
+    box-shadow: 0 0 8px #ff1744;
+    transform: translateY(-50%);
+}
+
+/* O'ng taraf */
+.subscribe-right {
+    flex: 1.15;
+    max-width: 580px;
+}
+
+.subscribe-desc {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #d6d6d6;
+    margin-bottom: 18px;
+}
+
+.subscribe-cta-text {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #ff1744;
+    margin-bottom: 24px;
+    text-shadow: 0 0 12px rgba(255, 23, 68, 0.25);
+}
+
+.subscribe-form-heading {
+    font-size: 18px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #ffffff;
+    letter-spacing: 0.6px;
+    margin-bottom: 16px;
+}
+
+/* Input va tugma guruhi */
+.input-group {
+    display: flex;
+    align-items: stretch;
+    background: #0b0b0b;
+    border: 1.5px solid rgba(255, 23, 68, 0.45);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-group:focus-within {
+    border-color: #ff1744;
+    box-shadow: 0 0 20px rgba(255, 23, 68, 0.35);
+}
+
+.subscribe-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 14px;
+    padding: 15px 18px;
+    font-family: inherit;
+}
+
+.subscribe-input::placeholder {
+    color: #888888;
+}
+
+/* SUBSCRIBE tugmasi + psevdo-elementlar */
+.subscribe-btn {
+    position: relative;
+    border: none;
+    background: #ff1744;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    padding: 0 26px;
+    cursor: pointer;
+    overflow: hidden;
+    z-index: 1;
+    transition: transform 0.2s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+/* Tugma ichidan qiya qora qatlam (::before) */
+.subscribe-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -130%;
+    width: 145%;
+    height: 100%;
+    background: #0d0d0d;
+    transform: skewX(-22deg);
+    z-index: -1;
+    transition: left 0.38s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Tugma ustidan o'tuvchi yaltiroq nur (::after) */
+.subscribe-btn::after {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: -70%;
+    width: 30%;
+    height: 180%;
+    background: rgba(255, 255, 255, 0.35);
+    transform: rotate(28deg);
+    transition: left 0.55s ease;
+    pointer-events: none;
+}
+
+.subscribe-btn:hover {
+    box-shadow: 0 0 20px rgba(255, 23, 68, 0.7);
+}
+
+.subscribe-btn:hover::before {
+    left: -15%;
+}
+
+.subscribe-btn:hover::after {
+    left: 135%;
+}
+
+.subscribe-btn:active {
+    transform: scale(0.97);
+}
+
+/* Checkbox va rozilik matni */
+.consent-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.consent-checkbox {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.custom-checkbox {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    border: 1.5px solid rgba(255, 23, 68, 0.65);
+    background: #0b0b0b;
+    transition: all 0.25s ease;
+}
+
+/* Belgilangan holatda qizil checkmark (::after) */
+.consent-checkbox:checked+.custom-checkbox {
+    background: #ff1744;
+    border-color: #ff1744;
+    box-shadow: 0 0 10px rgba(255, 23, 68, 0.6);
+}
+
+.consent-checkbox:checked+.custom-checkbox::after {
+    content: '';
+    position: absolute;
+    left: 4.5px;
+    top: 1.5px;
+    width: 4px;
+    height: 8px;
+    border: solid #ffffff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(42deg);
+}
+
+.consent-text {
+    font-size: 12px;
+    color: #9e9e9e;
+    transition: color 0.25s ease;
+}
+
+.consent-label:hover .consent-text {
+    color: #e0e0e0;
+}
+
+.subscribe-status {
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.subscribe-status.is-error {
+    color: #ff5252;
+}
+
+.subscribe-status.is-success {
+    color: #4caf50;
+}
+
+/* Planshet va mobil moslashuv */
+@media (max-width: 968px) {
+    .subscribe-card {
+        flex-direction: column;
+        gap: 36px;
+        padding: 50px 36px;
+    }
+
+    .subscribe-right {
+        max-width: 100%;
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .subscribe-section {
+        padding: 60px 0;
+    }
+
+    .subscribe-card {
+        padding: 36px 22px;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    .subscribe-btn {
+        padding: 14px 20px;
+    }
+}

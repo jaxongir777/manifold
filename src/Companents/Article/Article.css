@@ -1,0 +1,364 @@
+.article-section {
+    position: relative;
+    background-color: #070707;
+    padding: 110px 0;
+    overflow: hidden;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    border-top: 1px solid rgba(255, 23, 68, 0.15);
+}
+
+.article-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 52%;
+    height: 100%;
+    background-image: radial-gradient(rgba(255, 23, 68, 0.24) 1.5px, transparent 1.5px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(circle at 65% 50%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(circle at 65% 50%, #000 20%, transparent 75%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.article-section::before {
+    content: '';
+    position: absolute;
+    bottom: -80px;
+    left: 10%;
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, rgba(255, 23, 68, 0.14) 0%, transparent 70%);
+    filter: blur(45px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.article-section .container {
+    position: relative;
+    z-index: 2;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.article-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 90px;
+}
+
+.cards-stack {
+    position: relative;
+    width: 470px;
+    height: 500px;
+    flex-shrink: 0;
+}
+
+.stack-card {
+    position: absolute;
+    top: 0;
+    width: 285px;
+    height: 455px;
+    border-radius: 14px;
+    background: #121212;
+    border: 1px solid rgba(255, 23, 68, 0.35);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85);
+    cursor: pointer;
+    transition:
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.45s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Rasm ramkasi va psevdo-elementlar */
+.card-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* Rasm ustidagi qora-qizil gradient parda (::before) */
+.card-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+            rgba(7, 7, 7, 0.15) 0%,
+            rgba(7, 7, 7, 0.55) 75%,
+            rgba(255, 23, 68, 0.35) 100%);
+    opacity: 0.7;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity 0.35s ease, background 0.35s ease;
+}
+
+/* Rasm ustidan qiya o'tib ketuvchi qizil-oq yorug'lik nuri (::after) */
+.card-frame::after {
+    content: '';
+    position: absolute;
+    top: -30%;
+    left: -95%;
+    width: 55%;
+    height: 160%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 23, 68, 0.28),
+            rgba(255, 255, 255, 0.18),
+            transparent);
+    transform: skewX(-22deg);
+    z-index: 2;
+    pointer-events: none;
+    transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stack-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease, filter 0.4s ease;
+}
+
+/* Orqa va o'rta rasmlarga qora soya psevdo-effekti */
+.stack-card.is-back .card-frame::before {
+    background: rgba(7, 7, 7, 0.52);
+    opacity: 1;
+}
+
+.stack-card.is-middle .card-frame::before {
+    background: rgba(7, 7, 7, 0.32);
+    opacity: 1;
+}
+
+/* Oldindagi faol rasmning pastki chetida qizil neon chiziq */
+.stack-card.is-front .card-frame::before {
+    opacity: 0.45;
+}
+
+/* Hover holatida rasm va psevdo-elementlar harakati */
+.stack-card:hover {
+    border-color: #ff1744;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 32px rgba(255, 23, 68, 0.55);
+}
+
+.stack-card:hover .card-frame::before {
+    opacity: 0.25;
+}
+
+.stack-card:hover .card-frame::after {
+    left: 135%;
+}
+
+.stack-card:hover img {
+    transform: scale(1.04);
+}
+
+.stack-card.is-back {
+    left: 0;
+    top: 12px;
+    transform: scale(0.9);
+    opacity: 0.65;
+    z-index: 1;
+}
+
+.stack-card.is-middle {
+    left: 92px;
+    top: 28px;
+    transform: scale(0.95);
+    opacity: 0.85;
+    z-index: 2;
+}
+
+.stack-card.is-front {
+    left: 185px;
+    top: 44px;
+    transform: scale(1);
+    opacity: 1;
+    z-index: 3;
+    border-color: #ff1744;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 25px rgba(255, 23, 68, 0.35);
+}
+
+/* O'ng tarafdagi ma'lumotlar bloki */
+.case-details {
+    max-width: 440px;
+    width: 100%;
+}
+
+.brand-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.brand-logo {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 8px rgba(255, 23, 68, 0.3));
+}
+
+.brand-name {
+    font-size: 24px;
+    font-weight: 700;
+    font-style: italic;
+    color: #ffffff;
+    letter-spacing: 0.4px;
+}
+
+.case-meta {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 34px;
+}
+
+.case-row {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    font-size: 16px;
+    line-height: 1.45;
+    transition: transform 0.25s ease;
+}
+
+.case-row:hover {
+    transform: translateX(5px);
+}
+
+.meta-label {
+    min-width: 92px;
+    color: #ff1744;
+    font-weight: 600;
+}
+
+.meta-value {
+    color: #e6e6e6;
+    font-weight: 400;
+}
+
+.result-highlight {
+    color: #ffffff;
+    font-weight: 700;
+    text-shadow: 0 0 14px rgba(255, 23, 68, 0.45);
+}
+
+.learn-more-btn {
+    position: relative;
+    display: inline-block;
+    padding: 12px 26px;
+    background: #111111;
+    color: #ff1744;
+    border: 1.5px solid #ff1744;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.3s ease, transform 0.25s ease, box-shadow 0.3s ease;
+}
+
+.learn-more-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 140%;
+    height: 100%;
+    background: linear-gradient(120deg, #b71c1c, #ff1744);
+    transform: skewX(-25deg);
+    z-index: -1;
+    transition: left 0.35s ease;
+}
+
+.learn-more-btn:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(255, 23, 68, 0.5);
+}
+
+.learn-more-btn:hover::before {
+    left: -15%;
+}
+
+.learn-more-btn:active {
+    transform: scale(0.96);
+}
+
+.slider-arrows {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.arrow-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #111111;
+    border: 1px solid rgba(255, 23, 68, 0.45);
+    color: #ff1744;
+    font-size: 16px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.arrow-btn:hover {
+    background: #ff1744;
+    color: #ffffff;
+    border-color: #ff1744;
+    box-shadow: 0 0 15px rgba(255, 23, 68, 0.65);
+    transform: scale(1.08);
+}
+
+.arrow-btn:active {
+    transform: scale(0.94);
+}
+
+@media (max-width: 1024px) {
+    .article-wrapper {
+        flex-direction: column;
+        gap: 55px;
+    }
+}
+
+@media (max-width: 576px) {
+    .article-section {
+        padding: 70px 0;
+    }
+
+    .cards-stack {
+        width: 100%;
+        max-width: 340px;
+        height: 390px;
+    }
+
+    .stack-card {
+        width: 215px;
+        height: 345px;
+    }
+
+    .stack-card.is-middle {
+        left: 60px;
+    }
+
+    .stack-card.is-front {
+        left: 120px;
+    }
+}
